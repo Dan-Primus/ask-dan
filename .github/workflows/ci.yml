@@ -1,0 +1,36 @@
+name: Build & Lint
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore dependencies
+        run: dotnet restore ./src/AskDan.Ingestor/AskDan.Ingestor.csproj
+
+      - name: Build project
+        run: dotnet build ./src/AskDan.Ingestor/AskDan.Ingestor.csproj --no-restore --configuration Release
+
+      # Optional: Check embedder requirements
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Check Python embedder script (optional)
+        run: |
+          pip install -r ./embedder/requirements.txt
+          python -m py_compile ./embedder/embed_server.py
