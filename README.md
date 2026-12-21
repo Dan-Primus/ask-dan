@@ -82,7 +82,6 @@ curl http://localhost:8001/ping
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to propose changes |
 | [ProjectStructure.md](ProjectStructure.md) | A proposed single-repository layout. It does not describe the current code |
 | [feature_request.md](feature_request.md) | Feature request template |
-| [.github/workflows/ci.yml](.github/workflows/ci.yml) | Build workflow written for that proposed layout. It expects `src/` and `embedder/` folders that are not here yet |
 
 ## Security
 
